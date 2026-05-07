@@ -1,0 +1,465 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Свадебное приглашение | Данил & Мария</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff;
+            font-family: 'Montserrat', sans-serif;
+            color: #3e2c2c;
+            line-height: 1.4;
+            padding: 2rem 1rem;
+        }
+
+        /* основной контейнер */
+        .invitation-card {
+            max-width: 880px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 5px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* декоративная полоска */
+        .hero {
+            background: linear-gradient(135deg, #f9e6cf 0%, #f7d9b5 100%);
+            padding: 2.5rem 2rem 2rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #5a3e2b;
+            margin-bottom: 0.5rem;
+            word-break: keep-all;
+        }
+
+        .hero .couple {
+            font-size: 1.3rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #b37b48;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .date-badge {
+            display: inline-block;
+            background: rgba(255,255,240,0.8);
+            backdrop-filter: blur(2px);
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #7a4a2a;
+            margin-top: 0.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .content {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        /* секции */
+        .section {
+            margin-bottom: 2.2rem;
+            border-bottom: 1px dashed #eeddcc;
+            padding-bottom: 1.8rem;
+        }
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #9b6a44;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title i {
+            font-size: 1.5rem;
+            color: #c18f5b;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+        }
+
+        .info-block {
+            flex: 1;
+            min-width: 180px;
+            background: #fefaf5;
+            padding: 1rem 1.2rem;
+            border-radius: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .info-block i {
+            font-size: 1.8rem;
+            color: #b88b5a;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+        }
+        .info-block h3 {
+[11.04.2026 14:13] Danek Santizov: font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4f2f1a;
+        }
+        .info-block p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #4a3b30;
+        }
+
+        /* программа */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            border-left: 3px solid #e6c8a8;
+            padding-left: 1rem;
+        }
+        .timeline-time {
+            font-weight: 700;
+            font-size: 1.05rem;
+            min-width: 85px;
+            color: #b37b48;
+        }
+        .timeline-desc {
+            font-weight: 500;
+            color: #2b2b2b;
+        }
+
+        /* цветовая палитра */
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0 0.5rem;
+        }
+        .color-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .color-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid white;
+            transition: transform 0.2s;
+        }
+        .color-circle:hover {
+            transform: scale(1.02);
+        }
+        .color-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #7a5a44;
+        }
+
+        /* контакт и кнопка */
+        .contact-block {
+            background: #f4ede4;
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .contact-phone {
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #2f241b;
+        }
+        .contact-phone i {
+            color: #b88b5a;
+            margin-right: 8px;
+        }
+        .btn-rsvp {
+            background: #dbbf92;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .btn-rsvp:hover {
+            background: #c4a06a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+        .copy-tip {
+            font-size: 0.7rem;
+            color: #8c6d4e;
+            margin-top: 0.3rem;
+        }
+
+        /* карта */
+        .map-container {
+            border-radius: 24px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            height: 240px;
+            background: #e9dfd3;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* примечание про ответы */
+        .rsvp-note {
+            background: #fff5ea;
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        footer {
+            background: #fef8f0;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #b29476;
+            border-top: 1px solid #f0e1d0;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .content {
+                padding: 1.5rem;
+            }
+            .section-title {
+[11.04.2026 14:13] Danek Santizov: font-size: 1.7rem;
+            }
+            .contact-phone {
+                font-size: 1.1rem;
+            }
+            .btn-rsvp {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            .timeline-time {
+                min-width: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="invitation-card">
+    <div class="hero">
+        <h1>Свадебное приглашение</h1>
+        <div class="couple">Данил & Мария</div>
+        <div class="date-badge">
+            <i class="fas fa-calendar-alt"></i> 14 августа 2026
+        </div>
+        <div style="margin-top: 12px; font-size: 0.9rem; font-weight: 300;">Один из дней этого лета станет самым важным в нашей жизни, и мы хотим провести его вместе с вами.</div>
+    </div>
+
+    <div class="content">
+        <!-- основная информация: дата, место, время -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-heart"></i> 
+                <span>Дорогие гости</span>
+            </div>
+           
+                <div class="info-block">
+                    <i class="far fa-clock"></i>
+                    <h3>Торжество</h3>
+                    <p>Митинский Дворец бракосочетания по адресу г. Москва, улица Дубравная 48А</p>
+                </div>
+                 <div class="info-grid">
+                <div class="info-block">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Банкет </h3>
+                    <p>Ресторан "Дюшес" по адресу г. Москва,г. Зеленоград Георгиевский проспект 4</p>
+                </div>
+        </div>
+
+        <!-- расписание (прописи) -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-list-ul"></i>
+                <span>Программа дня</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item"><span class="timeline-time">11:45</span><span class="timeline-desc">Сбор гостей во Дворце</span></div>
+                <div class="timeline-item"><span class="timeline-time">12:15</span><span class="timeline-desc">Торжественная регистрация</span></div>
+                <div class="timeline-item"><span class="timeline-time">16:30</span><span class="timeline-desc">Сбор гостей, начало банкета</span></div>
+            </div>
+        </div>
+
+        <!-- дресс-код и стилистика -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-tshirt"></i>
+                <span>Пожелание к образу</span>
+            </div>
+            <p>Нам будет приятно, если вы поддержите стилистику нашей свадьбы и используете в нарядах предложенные цвета:</p>
+            <div class="color-palette">
+                <div class="color-chip"><div class="color-circle" style="background: #D8C4E8;"></div><span class="color-label"></span></div>
+                <div class="color-chip"><div class="color-circle" style="background: #FADADD;"></div><span class="color-label"></span></div>
+                <div class="color-chip"><div class="color-circle" style="background: #C5E3F6;"></div><span class="color-label"></span></div>
+                <div class="color-chip"><div class="color-circle" style="background: #FFF0B3;"></div><span class="color-label"></span></div>
+                <div class="color-chip"><div class="color-circle" style="background: #C1E1C1;"></div><span class="color-label"></span></div>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 10px;">✨ Допускаются любые цвета пастельных оттенков - главное, чтобы вам было комфортно!</p>
+        </div>
+
+        <!-- контакт организатора + ответы -->
+        <div class="section">
+ <div class="section-title">
+                <i class="fas fa-envelope-open-text"></i>
+                <span>Как подтвердить участие</span>
+            </div>
+            <div class="rsvp-note">
+                <i class="fas fa-comment-dots"></i> Ваши ответы помогут нам организовать идеальный праздник. Пожалуйста, сообщите о своём решении до <strong>1 июля 2026</strong>.
+            </div>
+            <div class="contact-block">
+                <div>
+                    <div class="contact-phone">
+                        <i class="fab fa-whatsapp"></i> +7-905-954-7186
+                    </div>
+                    <div class="copy-tip" id="copyTip">📱 Нажмите на номер, чтобы скопировать или написать в Max или Telegram</div>
+                </div>
+<div style="text-align: center; margin: 20px 0;">
+  <a href="https://max.ru/u/f9LHodD0cOJi3et8d_VSpbXuQMUaLtILZG1EcP6YtMx932iF9UsyL9YhFG4" target="_blank">
+  Подтвердить в Max
+</a>
+или
+  <a href="https://t.me/@Mariajk25text=Подтверждаю%20свое присутствие%20" target="_blank">
+  Подтвердить в Telegram
+</a>
+</div>
+            </div>
+            <p style="font-size: 0.85rem; margin-top: 0.8rem; text-align: center;">
+                По всем вопросам вы также можете обращаться к невесте по телефону, указанному выше.
+            </p>
+        </div>
+
+        <!-- карта проезда -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-map"></i>
+                <span>Как нас найти</span>
+            </div>
+            <div class="map-container">
+<a href="https://yandex.ru/maps/216/zelenograd/?from=mapframe&ll=37.220157%2C55.983158&mode=poi&poi%5Bpoint%5D=37.211209%2C55.986520&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D119195775900%26yclid%3D13091928844584615935&source=mapframe&um=constructor%3Aed7e1e2e5baecc25a6c7e2d9c3e8b5e3b9b9b7e4e5f6b6a6d6e6f6g6h6i6j6&utm_source=mapframe&z=15.2" 
+   target="_blank" 
+   style="display: inline-block; margin-top: 20px; color: #5d4e44; font-family: 'Montserrat', sans-serif; font-size: 10 rem; letter-spacing: 25px; text-transform: uppercase; text-decoration: none; border-bottom: 1px dashed #b7a291;">
+  🚗 Открыть маршрут
+</a>
+                <!-- Для демонстрации используем Яндекс карту с меткой (встроенная) – замените ссылку при необходимости -->
+            </div>
+            <p style="margin-top: 0.6rem; font-size: 0.85rem;">📍 г. Москва,г. Зеленоград Георгиевский проспект 4</p>
+        </div>
+
+        <!-- завершающая фраза "чтобы не рукав быть свободным..." – добавим с ноткой юмора -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-hand-peace"></i>
+                <span>Важное примечание</span>
+            </div>
+            <div style="background: #fff2e6; border-radius: 18px; padding: 1rem 1.2rem;">
+                <p><i class="fas fa-feather-alt"></i> «Чтобы вам было свободно для общения и радости, просим заранее подтвердить присутствие. Будем ждать каждого из вас с нетерпением!»</p>
+                <p style="margin-top: 8px; font-size: 0.85rem;">❤️ Отдельная просьба: если у вас есть особые пожелания по питанию (аллергии, диеты), сообщите координатору.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="far fa-heart"></i> Ждём вас в этот летний день, чтобы разделить радость и создать тёплые воспоминания. <i class="far fa-heart"></i><br>
+        
+    </footer>
+</div>
+
+<script>
+    // функция для копирования номера телефона и уведомления
+    const phoneDiv = document.querySelector('.contact-phone');
+    const copyTipSpan = document.getElementById('copyTip');
+    if (phoneDiv) {
+        phoneDiv.style.cursor = 'pointer';
+        phoneDiv.addEventListener('click', (e) => {
+            const phoneNumber = '+7-977-642-0286';
+            navigator.clipboard.writeText(phoneNumber).then(() => {
+                copyTipSpan.innerHTML = '✅ Номер скопирован! Напишите нам в WhatsApp или позвоните.';
+                setTimeout(() => {
+                    copyTipSpan.innerHTML = '📱 Нажмите на номер, чтобы скопировать или написать в WhatsApp';
+                }, 2500);
+            }).catch(() => {
+                copyTipSpan.innerHTML = '❌ Не удалось скопировать, выделите номер вручную';
+                setTimeout(() => {
+                    copyTipSpan.innerHTML = '📱 Нажмите на номер, чтобы скопировать или написать в WhatsApp';
+                }, 2000);
+            });
+        });
+    }
+    // если нужно, можно добавить плавное появление элементов
+[11.04.2026 14:13] Danek Santizov: document.querySelectorAll('.timeline-item, .info-block').forEach((el, idx) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => {
+            el.style.transition = 'opacity 0.4s ease, transform 0.3s ease';
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        }, idx * 40);
+    });
+</script>
+</body>
+</html>
